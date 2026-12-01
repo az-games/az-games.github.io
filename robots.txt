@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://https://az-games.github.io/sitemap.xml
+
+Sitemap: https://az-games.github.io/sitemap.xml
