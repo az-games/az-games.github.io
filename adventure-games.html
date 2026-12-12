@@ -92,6 +92,7 @@ body.mini .side{width:64px}body.mini .nv span{display:none}
 @media(max-width:1100px){.gp{grid-template-columns:1fr}.g2{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 @media(max-width:860px){.side{position:fixed;left:0;top:60px;z-index:20;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 16px rgba(0,0,0,.15)}body.open .side{transform:none}body.mini .side{width:var(--sw)}body.mini .nv span{display:inline}.search{margin-left:0}.logo img{height:32px}}
 @media(max-width:600px){.search{display:none}.grid,.hot{grid-template-columns:repeat(2,minmax(0,1fr))}.art ul{columns:1}.cover img{width:150px;height:94px}}
+.newb{margin-top:24px}
 </style>
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9P5ZV7N1SY"></script>
@@ -162,6 +163,21 @@ if (st) {
   });
 }
 }
+
+(function(){
+  const gr=document.getElementById('gr'), gl=document.querySelector('.gl'), box=document.getElementById('sidefill');
+  if(!gr||!gl||!box) return;
+  const run=()=>{
+    const t=[...box.children]; t.forEach(x=>x.style.display='');
+    if(getComputedStyle(document.querySelector('.gp')).gridTemplateColumns.split(' ').length<2){
+      const cols=getComputedStyle(box).gridTemplateColumns.split(' ').length;
+      t.forEach((x,n)=>{ if(n>=cols*2) x.style.display='none'; }); return;
+    }
+    let n=t.length;
+    while(n>2 && gr.offsetHeight>gl.offsetHeight){ n-=2; t.forEach((x,k)=>{ x.style.display = k<n?'':'none'; }); }
+  };
+  addEventListener('load',run); addEventListener('resize',run); setTimeout(run,300);
+})();
 </script>
 </body>
 </html>
